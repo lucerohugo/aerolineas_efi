@@ -1,0 +1,11 @@
+{% for asiento in fila.list %}
+  {% if asiento.estado == 'disponible' %}
+    <td style="background-color: #d4edda;">
+      <a href="{% url 'reservar_asiento' vuelo.id asiento.id %}">{{ asiento.numero }}</a>
+    </td>
+  {% elif asiento.estado == 'reservado' %}
+    <td style="background-color: #fff3cd;">{{ asiento.numero }}</td>
+  {% else %}
+    <td style="background-color: #f8d7da;">{{ asiento.numero }}</td>
+  {% endif %}
+{% endfor %}
